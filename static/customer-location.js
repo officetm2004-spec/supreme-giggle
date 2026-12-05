@@ -1,0 +1,40 @@
+let crLocationActive=false,crLocationDraft=null,crLocationId='',crLocationVersion='',crLocationMarker=null;
+function crPinSvg(kind){
+ const colors={customer:'#087f8c',selected:'#155eef',review:'#d7830a',depot:'#7038bd',draft:'#e14c69'};const color=colors[kind]||colors.customer;
+ const shape=kind==='depot'?'<path d="M13 24l11-8 11 8v12H13zM20 36V26h8v10"/>':kind==='selected'?'<path d="M14 27h18v8H14zM32 29h5l3 4v2h-8M18 24h9v3M17 37h1M34 37h1"/>':'<path d="M14 23h20l-2-7H16zM16 24v12h16V24M21 36v-8h6v8M14 23q3 5 5 0 3 5 5 0 3 5 5 0 3 5 5 0"/>';
+ return `<svg viewBox="0 0 48 58" aria-hidden="true"><path fill="${color}" stroke="white" stroke-width="2" d="M24 56C19 48 3 36 3 24a21 21 0 0142 0c0 12-16 24-21 32z"/><circle cx="24" cy="24" r="16" fill="white" fill-opacity=".14"/><g stroke="white" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">${shape}</g></svg>`;
+}
+function crPinElement(kind){const el=document.createElement('button');el.type='button';el.className='cr-map-pin cr-brand-pin';el.innerHTML=crPinSvg(kind);el.title=kind==='depot'?'RoutePlan depot':'RoutePlan location';return el}
+function crLocationReset(){crLocationActive=false;crLocationDraft=null;crLocationId='';crLocationVersion='';if(crLocationMarker)crLocationMarker.remove();crLocationMarker=null;const form=$('crLocationForm');if(form){form.reset();form.hidden=true}if($('crSetDepot'))$('crSetDepot').disabled=false}
+async function crLocationEdit(id=''){
+ if(crLocationActive&&!confirm('Discard the current unsaved location?'))return;
+ crLocationReset();const s=(state.shops||[]).find(x=>x.id===id);crLocationId=s?.id||'';crLocationVersion=s?.updated_at||'';
+ $('crLocationName').value=s?.name||'';$('crLocationAddress').value=s?.address||'';$('crLocationArea').value=s?.area||'';
+ const l=crLinks.find(x=>x.shop_id===id);$('crLocationSalesman').value=String(l?.salesman_no||$('crSalesman').value||'');
+ $('crLocationTitle').textContent=s?'Customer location නැවත සලකුණු කරන්න':'අලුත් customer location එක සලකුණු කරන්න';
+ $('crLocationForm').hidden=false;crLocationActive=true;$('crSetDepot').checked=false;$('crSetDepot').disabled=true;
+ $('crLocationPosition').textContent='Map එකේ නිවැරදි ස්ථානය click කරන්න. පරණ coordinates ස්වයංක්‍රීයව භාවිත නොවේ.';
+ await crMapOpen();if(s&&rpGpsValid(s)&&crMap)crMap.flyTo({center:[Number(s.longitude),Number(s.latitude)],zoom:16});
+ crMapMessage('Customer marking mode: click the actual shop entrance. Drag the draft pin to refine.');
+}
+function crLocationPlace(pos){
+ crLocationDraft={latitude:Number(pos.lat.toFixed(6)),longitude:Number(pos.lng.toFixed(6))};$('crLocationConfirm').checked=false;
+ $('crLocationPosition').textContent=`${crLocationDraft.latitude}, ${crLocationDraft.longitude} — review and confirm before saving`;
+ if(!crLocationMarker){crLocationMarker=new maplibregl.Marker({element:crPinElement('draft'),draggable:true,anchor:'bottom'}).setLngLat([pos.lng,pos.lat]).addTo(crMap);crLocationMarker.on('dragend',()=>crLocationPlace(crLocationMarker.getLngLat()))}else crLocationMarker.setLngLat([pos.lng,pos.lat]);
+}
+async function crLocationSave(e){
+ e.preventDefault();const btn=$('crLocationSave');btn.disabled=true;
+ try{if(!crLocationDraft)throw Error('Map එකේ customer ස්ථානය සලකුණු කරන්න.');if(!$('crLocationConfirm').checked)throw Error('සලකුණු කළ ස්ථානය නිවැරදි බව confirm කරන්න.');
+ const old=(state.shops||[]).find(x=>x.id===crLocationId);
+ const result=await api('/map-customer',{method:'POST',body:JSON.stringify({id:crLocationId||undefined,expectedUpdatedAt:crLocationVersion,name:$('crLocationName').value.trim(),address:$('crLocationAddress').value.trim(),area:$('crLocationArea').value,salesmanNo:Number($('crLocationSalesman').value),notes:old?.notes||'',...crLocationDraft,confirmLocation:true})});
+ const no=$('crLocationSalesman').value;crLocationReset();crSelected.clear();await refreshData(true);$('crSalesman').value=no;$('crScope').value='assigned';await crLoad();crMapSync(true);crMapFit();crMapMessage('Customer location සහ salesman සුරැකුවා. නැවත භාවිතයට සූදානම්.');
+ }catch(err){$('crLocationError').textContent=err.message}finally{btn.disabled=false}
+}
+function crLocationInit(box){if($('crLocationForm'))return;
+ const controls=document.createElement('div');controls.innerHTML=`<div class="formactions"><button type="button" class="primary" id="crNewLocation">+ Mark new customer</button><select id="crExistingLocation" aria-label="Choose customer to remark"><option value="">Customer location නැවත සලකුණු කරන්න</option></select><button type="button" class="secondary" id="crRemarkLocation">Re-mark selected customer</button></div><form id="crLocationForm" class="cr-location-form" hidden><h3 id="crLocationTitle"></h3><div class="formgrid"><label>Customer නම<input id="crLocationName" required maxlength="180"></label><label>Salesman<select id="crLocationSalesman" required></select></label><label>Area / Route<select id="crLocationArea" required></select></label><label>ලිපිනය<input id="crLocationAddress" required maxlength="500"></label></div><p id="crLocationPosition" role="status"></p><label><input type="checkbox" id="crLocationConfirm" required> Map එකේ සලකුණු කළ ස්ථානය customerගේ නිවැරදි ස්ථානයයි.</label><p id="crLocationError" role="alert"></p><div class="formactions"><button type="submit" class="primary" id="crLocationSave">Save customer location</button><button type="button" class="secondary" id="crLocationGPS">Use phone GPS</button><button type="button" class="secondary" id="crLocationCancel">Cancel</button></div></form><div class="cr-icon-legend">${['customer','selected','review','depot','draft'].map(k=>`<span>${crPinSvg(k)} ${({customer:'Customer',selected:'Delivery stop',review:'GPS review',depot:'Depot',draft:'New marking'})[k]}</span>`).join('')}</div>`;
+ box.insertBefore(controls,$('crMapStatus'));$('crLocationSalesman').innerHTML='<option value="">Choose salesman</option>'+(DATA.salesmen||[]).map(p=>`<option value="${p.no}">${esc(p.name)} (${p.no})</option>`).join('');$('crLocationArea').innerHTML='<option value="">Choose area</option>'+(DATA.areas||[]).map(a=>`<option>${esc(a)}</option>`).join('');
+ $('crNewLocation').onclick=()=>crLocationEdit();$('crRemarkLocation').onclick=()=>{const id=$('crExistingLocation').value;if(id)crLocationEdit(id);else crMapMessage('Choose the existing customer first.')};$('crLocationForm').onsubmit=crLocationSave;$('crLocationGPS').onclick=()=>{if(window.opsPhoneGPS)opsPhoneGPS();else crMapMessage('Android: use Phone GPS from the menu.')};$('crLocationCancel').onclick=()=>{crLocationReset();crMapMessage('Unsaved marking cancelled.')};crLocationOptions();
+}
+function crLocationOptions(){const el=$('crExistingLocation');if(!el)return;const value=el.value;el.innerHTML='<option value="">Choose customer to re-mark</option>'+(state.shops||[]).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} — ${esc(s.area)}</option>`).join('');el.value=value}
+const crLocationRender=crRender;crRender=function(){crLocationRender();crLocationOptions()};
+const crLocationStyle=document.createElement('style');crLocationStyle.textContent='.cr-map-pin{width:44px!important;height:56px!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;background:transparent!important;position:relative;filter:drop-shadow(0 3px 4px #17354c55)}.cr-map-pin svg{width:44px;height:56px}.cr-stop-badge{position:absolute;right:-4px;top:-3px;background:#fff;color:#155eef;border:2px solid #155eef;border-radius:20px;padding:2px 5px;font-size:12px}.cr-icon-legend{display:flex;gap:15px;flex-wrap:wrap;margin:12px 0}.cr-icon-legend span{display:flex;align-items:center;gap:5px;font-size:12px}.cr-icon-legend svg{width:23px;height:30px}.cr-location-form{padding:18px;margin:14px 0;border:1px solid #b6ccee;border-radius:16px;background:#eff6ff}.cr-location-form[hidden]{display:none}.cr-location-form label{display:block}.cr-location-form input[type=checkbox]{width:auto}.cr-location-form #crLocationError{color:#b42318}';document.head.append(crLocationStyle);

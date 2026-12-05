@@ -1,0 +1,33 @@
+Salesman Customer + GPS + Road Routing — 2026-11-06
+
+1. ZIP එක අලුත් folder එකකට extract කරන්න. මුල් installation එක overwrite නොකරන්න.
+2. START_SALESMAN_ROAD_TEST.bat run කරන්න. මෙය වෙනම test database භාවිත කරයි.
+3. Road routing සඳහා Sri Lanka මාර්ග දත්ත ඇති OSRM server URL එක ඇතුළත් කරන්න.
+   උදාහරණ ආකෘතිය: http://YOUR-OSRM-SERVER:5000
+   OSRM hosting/server එක මේ ZIP එකෙන් ස්ථාපනය නොවේ.
+   URL හි අවසානයට /route/v1/driving එකතු නොකරන්න.
+   Docker: .env හි ROUTEPLAN_OSRM_URL සකසා docker compose up --build කරන්න.
+   External server එකක් තේරූ විට depot/customer coordinates එම සේවයට යවනු ලැබේ.
+   Office තුළ self-host කළ OSRM භාවිත කළ හැකියි.
+4. Browser: http://localhost:8082 → Shop Directory.
+5. Customer සහ coordinates Shop Directory තුළ save කරන්න.
+6. අලුත් Salesman Customer & Road Routing කොටසේ All customers තෝරන්න.
+   එක් එක් customer සඳහා salesman තෝරන්න. Area එක අනුව අනුමාන assignment නොකරයි.
+7. Check map මගින් සැබෑ shop ස්ථානය බලන්න. නිවැරදි නම් Confirm GPS කරන්න.
+   මෙය manual verification එකක් මිස GPS sensor accuracy certification එකක් නොවේ.
+   Coordinates වෙනස් කළ විට නැවත confirmation අවශ්‍යයි.
+8. Salesman තෝරා Selected salesman's customers තෝරන්න.
+   අවශ්‍ය customers tick කර depot coordinates දමන්න.
+   Return to depot අවශ්‍ය නම් tick කර Calculate road route කරන්න.
+9. Road distance, estimated driving time සහ ordered customer list පෙන්වයි.
+   Navigation segments එකිනෙකට සම්බන්ධ වේ. Live traffic, unloading, time windows,
+   vehicle capacity නොසලකයි. Global optimum guarantee නොකරයි. උපරිම customers 40.
+10. Service එක සකසා නැත්නම්/අසාර්ථක නම් road result නොපෙන්වයි.
+    පැරණි Excel route preview එක වෙනම straight-line approximation ලෙසම පවතී.
+11. Refresh customers ඔබා වෙනත් device එකෙන් save කළ assignment ලබාගන්න.
+12. Full SQLite backup එක සියලු assignments/GPS confirmations රකී.
+    JSON backup එක assignments රකී; restore පසු GPS නැවත confirm කළ යුතුයි.
+
+Verification: VERIFY_RELEASE.py, VERIFY_HTTP_ISOLATED.py,
+VERIFY_CUSTOMER_ROUTING.py. Routing contract tests use synthetic responses.
+Actual Sri Lanka routing provider and physical Windows/Android tests pending.

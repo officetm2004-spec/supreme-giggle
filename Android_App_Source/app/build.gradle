@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.routeplan.mobile'
+ compileSdk 35
+ defaultConfig { applicationId 'com.routeplan.business'; minSdk 26; targetSdk 35; versionCode 4; versionName '2.2-business' }
+ signingConfigs { release {
+  storeFile file(System.getenv('ROUTEPLAN_RELEASE_KEYSTORE') ?: 'MISSING_RELEASE_KEYSTORE')
+  storePassword System.getenv('ROUTEPLAN_RELEASE_STORE_PASSWORD')
+  keyAlias 'routeplan-business'
+  keyPassword System.getenv('ROUTEPLAN_RELEASE_KEY_PASSWORD')
+ } }
+ buildTypes { release { signingConfig signingConfigs.release; debuggable false; minifyEnabled false } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

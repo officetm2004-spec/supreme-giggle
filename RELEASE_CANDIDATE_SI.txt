@@ -1,0 +1,18 @@
+ROUTEPLAN 2.1 — ANDROID EMULATOR VERIFIED QA RELEASE — 2026-11-06
+
+Current report: ANDROID_EMULATOR_QA_SI.md
+Machine-readable results: ANDROID_EMULATOR_TEST_RESULTS.json
+
+PASS on Android 11 / WebView 83 emulator: APK installation/launch, wrong-password
+rejection, Admin/Salesman login, confirmed logout, database-backed sale/history,
+filters, role scope, automatic plan reconciliation, native simulated GPS, actual
+map rendering and live two-stop OSRM road route.
+PASS: frontend regression checks after menu/map compatibility fixes; errors 0.
+
+Map assets used actual public response bytes via a host test transport relay.
+Android direct Internet/TLS and physical Wi-Fi/mobile-data switching remain
+unverified. Real satellite GPS, physical phone/Windows acceptance, file-picker,
+camera and production acceptance remain pending. See the current report.
+APK is the same development-signed 2.1-qa APK; no production re-signing occurred.
+Production data and routing/hosting configuration were not changed.
+Read 00_START_HERE_SI.txt for usage.

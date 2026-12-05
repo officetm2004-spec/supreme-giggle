@@ -1,0 +1,23 @@
+[
+  {
+    "case": "colombo",
+    "result": "PASS",
+    "distanceKm": 2.9326999999999996,
+    "minutes": 4.283333333333333,
+    "geometryPoints": 117
+  },
+  {
+    "case": "kandy",
+    "result": "PASS",
+    "distanceKm": 114.3995,
+    "minutes": 131.42666666666668,
+    "geometryPoints": 3513
+  },
+  {
+    "case": "country",
+    "result": "PASS",
+    "distanceKm": 497.40459999999996,
+    "minutes": 511.27166666666665,
+    "geometryPoints": 6334
+  }
+]

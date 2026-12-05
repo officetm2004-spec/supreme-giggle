@@ -1,0 +1,1059 @@
+{
+  "source": "AMITH E (1).xlsx",
+  "sha256": "822a4fa69a724148bd54a877300721d7ba80bd6c82b90ab7f6a361f9acc05359",
+  "rulesSource": "DASHBOARD!H2:H13",
+  "cutoffSource": "DATA BASE!AL2:AL26",
+  "entries": [
+    {
+      "salesmanNo": 1,
+      "name": "BUDDIKA",
+      "area": "AWISSAWELLA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 1,
+      "name": "BUDDIKA",
+      "area": "AWISSAWELLA",
+      "date": "2026-02-02",
+      "amount": 672450
+    },
+    {
+      "salesmanNo": 1,
+      "name": "BUDDIKA",
+      "area": "AWISSAWELLA",
+      "date": "2026-02-03",
+      "amount": 131013
+    },
+    {
+      "salesmanNo": 1,
+      "name": "BUDDIKA",
+      "area": "AWISSAWELLA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 1,
+      "name": "BUDDIKA",
+      "area": "AWISSAWELLA",
+      "date": "2026-02-05",
+      "amount": 302383
+    },
+    {
+      "salesmanNo": 1,
+      "name": "BUDDIKA",
+      "area": "AWISSAWELLA",
+      "date": "2026-02-06",
+      "amount": 153950
+    },
+    {
+      "salesmanNo": 2,
+      "name": "MAHESH",
+      "area": "MATHARA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 2,
+      "name": "MAHESH",
+      "area": "MATHARA",
+      "date": "2026-02-02",
+      "amount": 717117
+    },
+    {
+      "salesmanNo": 2,
+      "name": "MAHESH",
+      "area": "MATHARA",
+      "date": "2026-02-03",
+      "amount": 313858
+    },
+    {
+      "salesmanNo": 2,
+      "name": "MAHESH",
+      "area": "MATHARA",
+      "date": "2026-02-04",
+      "amount": 582048
+    },
+    {
+      "salesmanNo": 2,
+      "name": "MAHESH",
+      "area": "MATHARA",
+      "date": "2026-02-05",
+      "amount": 246168
+    },
+    {
+      "salesmanNo": 2,
+      "name": "MAHESH",
+      "area": "MATHARA",
+      "date": "2026-02-06",
+      "amount": 385386
+    },
+    {
+      "salesmanNo": 3,
+      "name": "KAVINDA",
+      "area": "HORANA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 3,
+      "name": "KAVINDA",
+      "area": "HORANA",
+      "date": "2026-02-02",
+      "amount": 139527
+    },
+    {
+      "salesmanNo": 3,
+      "name": "KAVINDA",
+      "area": "HORANA",
+      "date": "2026-02-03",
+      "amount": 233435
+    },
+    {
+      "salesmanNo": 3,
+      "name": "KAVINDA",
+      "area": "HORANA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 3,
+      "name": "KAVINDA",
+      "area": "HORANA",
+      "date": "2026-02-05",
+      "amount": 252291
+    },
+    {
+      "salesmanNo": 3,
+      "name": "KAVINDA",
+      "area": "HORANA",
+      "date": "2026-02-06",
+      "amount": 283262
+    },
+    {
+      "salesmanNo": 4,
+      "name": "HARI",
+      "area": "BADULLA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 4,
+      "name": "HARI",
+      "area": "BADULLA",
+      "date": "2026-02-02",
+      "amount": 524589
+    },
+    {
+      "salesmanNo": 4,
+      "name": "HARI",
+      "area": "BADULLA",
+      "date": "2026-02-03",
+      "amount": 476716
+    },
+    {
+      "salesmanNo": 4,
+      "name": "HARI",
+      "area": "BADULLA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 4,
+      "name": "HARI",
+      "area": "BADULLA",
+      "date": "2026-02-05",
+      "amount": 261059
+    },
+    {
+      "salesmanNo": 4,
+      "name": "HARI",
+      "area": "BADULLA",
+      "date": "2026-02-06",
+      "amount": 246318
+    },
+    {
+      "salesmanNo": 5,
+      "name": "ARUNA",
+      "area": "KURUNEGALA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 5,
+      "name": "ARUNA",
+      "area": "KURUNEGALA",
+      "date": "2026-02-02",
+      "amount": 442896
+    },
+    {
+      "salesmanNo": 5,
+      "name": "ARUNA",
+      "area": "KURUNEGALA",
+      "date": "2026-02-03",
+      "amount": 222751
+    },
+    {
+      "salesmanNo": 5,
+      "name": "ARUNA",
+      "area": "KURUNEGALA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 5,
+      "name": "ARUNA",
+      "area": "KURUNEGALA",
+      "date": "2026-02-05",
+      "amount": 208840
+    },
+    {
+      "salesmanNo": 5,
+      "name": "ARUNA",
+      "area": "KURUNEGALA",
+      "date": "2026-02-06",
+      "amount": 429987
+    },
+    {
+      "salesmanNo": 6,
+      "name": "SAMITH",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 6,
+      "name": "SAMITH",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-02",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 6,
+      "name": "SAMITH",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-03",
+      "amount": 534516
+    },
+    {
+      "salesmanNo": 6,
+      "name": "SAMITH",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-04",
+      "amount": 55731
+    },
+    {
+      "salesmanNo": 6,
+      "name": "SAMITH",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-05",
+      "amount": 200199
+    },
+    {
+      "salesmanNo": 6,
+      "name": "SAMITH",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-06",
+      "amount": 227160
+    },
+    {
+      "salesmanNo": 7,
+      "name": "NILUSHA",
+      "area": "BADULLA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 7,
+      "name": "NILUSHA",
+      "area": "BADULLA",
+      "date": "2026-02-02",
+      "amount": 184982
+    },
+    {
+      "salesmanNo": 7,
+      "name": "NILUSHA",
+      "area": "BADULLA",
+      "date": "2026-02-03",
+      "amount": 217848
+    },
+    {
+      "salesmanNo": 7,
+      "name": "NILUSHA",
+      "area": "BADULLA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 7,
+      "name": "NILUSHA",
+      "area": "BADULLA",
+      "date": "2026-02-05",
+      "amount": 118186
+    },
+    {
+      "salesmanNo": 7,
+      "name": "NILUSHA",
+      "area": "BADULLA",
+      "date": "2026-02-06",
+      "amount": 182873
+    },
+    {
+      "salesmanNo": 8,
+      "name": "SANDEEPA",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 8,
+      "name": "SANDEEPA",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-02",
+      "amount": 61590
+    },
+    {
+      "salesmanNo": 8,
+      "name": "SANDEEPA",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-03",
+      "amount": 521680
+    },
+    {
+      "salesmanNo": 8,
+      "name": "SANDEEPA",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 8,
+      "name": "SANDEEPA",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-05",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 8,
+      "name": "SANDEEPA",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-06",
+      "amount": 197447
+    },
+    {
+      "salesmanNo": 9,
+      "name": "NUWAN",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 9,
+      "name": "NUWAN",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-02",
+      "amount": 38443
+    },
+    {
+      "salesmanNo": 9,
+      "name": "NUWAN",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-03",
+      "amount": 53867
+    },
+    {
+      "salesmanNo": 9,
+      "name": "NUWAN",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 9,
+      "name": "NUWAN",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-05",
+      "amount": 62699
+    },
+    {
+      "salesmanNo": 9,
+      "name": "NUWAN",
+      "area": "ANURADHAPURA",
+      "date": "2026-02-06",
+      "amount": 308402
+    },
+    {
+      "salesmanNo": 10,
+      "name": "SHEHAN",
+      "area": "GALLE",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 10,
+      "name": "SHEHAN",
+      "area": "GALLE",
+      "date": "2026-02-02",
+      "amount": 173414
+    },
+    {
+      "salesmanNo": 10,
+      "name": "SHEHAN",
+      "area": "GALLE",
+      "date": "2026-02-03",
+      "amount": 146611
+    },
+    {
+      "salesmanNo": 10,
+      "name": "SHEHAN",
+      "area": "GALLE",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 10,
+      "name": "SHEHAN",
+      "area": "GALLE",
+      "date": "2026-02-05",
+      "amount": 195558
+    },
+    {
+      "salesmanNo": 10,
+      "name": "SHEHAN",
+      "area": "GALLE",
+      "date": "2026-02-06",
+      "amount": 138188
+    },
+    {
+      "salesmanNo": 11,
+      "name": "HASITHA",
+      "area": "RATHNAPURA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 11,
+      "name": "HASITHA",
+      "area": "RATHNAPURA",
+      "date": "2026-02-02",
+      "amount": 516286
+    },
+    {
+      "salesmanNo": 11,
+      "name": "HASITHA",
+      "area": "RATHNAPURA",
+      "date": "2026-02-03",
+      "amount": 242157
+    },
+    {
+      "salesmanNo": 11,
+      "name": "HASITHA",
+      "area": "RATHNAPURA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 11,
+      "name": "HASITHA",
+      "area": "RATHNAPURA",
+      "date": "2026-02-05",
+      "amount": 226487
+    },
+    {
+      "salesmanNo": 11,
+      "name": "HASITHA",
+      "area": "RATHNAPURA",
+      "date": "2026-02-06",
+      "amount": 138802
+    },
+    {
+      "salesmanNo": 12,
+      "name": "SARATH",
+      "area": "KADUWELA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 12,
+      "name": "SARATH",
+      "area": "KADUWELA",
+      "date": "2026-02-02",
+      "amount": 140138
+    },
+    {
+      "salesmanNo": 12,
+      "name": "SARATH",
+      "area": "KADUWELA",
+      "date": "2026-02-03",
+      "amount": 188803
+    },
+    {
+      "salesmanNo": 12,
+      "name": "SARATH",
+      "area": "KADUWELA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 12,
+      "name": "SARATH",
+      "area": "KADUWELA",
+      "date": "2026-02-05",
+      "amount": 294792
+    },
+    {
+      "salesmanNo": 12,
+      "name": "SARATH",
+      "area": "KADUWELA",
+      "date": "2026-02-06",
+      "amount": 74235
+    },
+    {
+      "salesmanNo": 13,
+      "name": "KASUN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 13,
+      "name": "KASUN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-02",
+      "amount": 636088
+    },
+    {
+      "salesmanNo": 13,
+      "name": "KASUN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-03",
+      "amount": 182450
+    },
+    {
+      "salesmanNo": 13,
+      "name": "KASUN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 13,
+      "name": "KASUN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-05",
+      "amount": 107368
+    },
+    {
+      "salesmanNo": 13,
+      "name": "KASUN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-06",
+      "amount": 88246
+    },
+    {
+      "salesmanNo": 14,
+      "name": "LAL",
+      "area": "BADULLA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 14,
+      "name": "LAL",
+      "area": "BADULLA",
+      "date": "2026-02-02",
+      "amount": 505187
+    },
+    {
+      "salesmanNo": 14,
+      "name": "LAL",
+      "area": "BADULLA",
+      "date": "2026-02-03",
+      "amount": 121174
+    },
+    {
+      "salesmanNo": 14,
+      "name": "LAL",
+      "area": "BADULLA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 14,
+      "name": "LAL",
+      "area": "BADULLA",
+      "date": "2026-02-05",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 14,
+      "name": "LAL",
+      "area": "BADULLA",
+      "date": "2026-02-06",
+      "amount": 388843
+    },
+    {
+      "salesmanNo": 15,
+      "name": "CHAMINDA - DI2",
+      "area": "HORANA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 15,
+      "name": "CHAMINDA - DI2",
+      "area": "HORANA",
+      "date": "2026-02-02",
+      "amount": 588119
+    },
+    {
+      "salesmanNo": 15,
+      "name": "CHAMINDA - DI2",
+      "area": "HORANA",
+      "date": "2026-02-03",
+      "amount": 80017
+    },
+    {
+      "salesmanNo": 15,
+      "name": "CHAMINDA - DI2",
+      "area": "HORANA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 15,
+      "name": "CHAMINDA - DI2",
+      "area": "HORANA",
+      "date": "2026-02-05",
+      "amount": 250460
+    },
+    {
+      "salesmanNo": 15,
+      "name": "CHAMINDA - DI2",
+      "area": "HORANA",
+      "date": "2026-02-06",
+      "amount": 137075
+    },
+    {
+      "salesmanNo": 16,
+      "name": "SUMUDU",
+      "area": "RATHNAPURA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 16,
+      "name": "SUMUDU",
+      "area": "RATHNAPURA",
+      "date": "2026-02-02",
+      "amount": 4811
+    },
+    {
+      "salesmanNo": 16,
+      "name": "SUMUDU",
+      "area": "RATHNAPURA",
+      "date": "2026-02-03",
+      "amount": 13951
+    },
+    {
+      "salesmanNo": 16,
+      "name": "SUMUDU",
+      "area": "RATHNAPURA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 16,
+      "name": "SUMUDU",
+      "area": "RATHNAPURA",
+      "date": "2026-02-05",
+      "amount": 152360
+    },
+    {
+      "salesmanNo": 16,
+      "name": "SUMUDU",
+      "area": "RATHNAPURA",
+      "date": "2026-02-06",
+      "amount": 85790
+    },
+    {
+      "salesmanNo": 17,
+      "name": "ERAN",
+      "area": "HORANA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 17,
+      "name": "ERAN",
+      "area": "HORANA",
+      "date": "2026-02-02",
+      "amount": 973851
+    },
+    {
+      "salesmanNo": 17,
+      "name": "ERAN",
+      "area": "HORANA",
+      "date": "2026-02-03",
+      "amount": 387383
+    },
+    {
+      "salesmanNo": 17,
+      "name": "ERAN",
+      "area": "HORANA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 17,
+      "name": "ERAN",
+      "area": "HORANA",
+      "date": "2026-02-05",
+      "amount": 230854
+    },
+    {
+      "salesmanNo": 17,
+      "name": "ERAN",
+      "area": "HORANA",
+      "date": "2026-02-06",
+      "amount": 293504
+    },
+    {
+      "salesmanNo": 18,
+      "name": "WENURA",
+      "area": "KALUTHARA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 18,
+      "name": "WENURA",
+      "area": "KALUTHARA",
+      "date": "2026-02-02",
+      "amount": 108510
+    },
+    {
+      "salesmanNo": 18,
+      "name": "WENURA",
+      "area": "KALUTHARA",
+      "date": "2026-02-03",
+      "amount": 161836
+    },
+    {
+      "salesmanNo": 18,
+      "name": "WENURA",
+      "area": "KALUTHARA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 18,
+      "name": "WENURA",
+      "area": "KALUTHARA",
+      "date": "2026-02-05",
+      "amount": 8704
+    },
+    {
+      "salesmanNo": 18,
+      "name": "WENURA",
+      "area": "KALUTHARA",
+      "date": "2026-02-06",
+      "amount": 290651
+    },
+    {
+      "salesmanNo": 19,
+      "name": "JANAKANTHA",
+      "area": "KANDY",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 19,
+      "name": "JANAKANTHA",
+      "area": "KANDY",
+      "date": "2026-02-02",
+      "amount": 268779
+    },
+    {
+      "salesmanNo": 19,
+      "name": "JANAKANTHA",
+      "area": "KANDY",
+      "date": "2026-02-03",
+      "amount": 190446
+    },
+    {
+      "salesmanNo": 19,
+      "name": "JANAKANTHA",
+      "area": "KANDY",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 19,
+      "name": "JANAKANTHA",
+      "area": "KANDY",
+      "date": "2026-02-05",
+      "amount": 187290
+    },
+    {
+      "salesmanNo": 19,
+      "name": "JANAKANTHA",
+      "area": "KANDY",
+      "date": "2026-02-06",
+      "amount": 299699
+    },
+    {
+      "salesmanNo": 20,
+      "name": "THILAN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 20,
+      "name": "THILAN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-02",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 20,
+      "name": "THILAN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-03",
+      "amount": 330821
+    },
+    {
+      "salesmanNo": 20,
+      "name": "THILAN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 20,
+      "name": "THILAN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-05",
+      "amount": 59597
+    },
+    {
+      "salesmanNo": 20,
+      "name": "THILAN",
+      "area": "KULIYAPITIYA",
+      "date": "2026-02-06",
+      "amount": 179766
+    },
+    {
+      "salesmanNo": 21,
+      "name": "DHAMMIKA",
+      "area": "KADUWELA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 21,
+      "name": "DHAMMIKA",
+      "area": "KADUWELA",
+      "date": "2026-02-02",
+      "amount": 124767
+    },
+    {
+      "salesmanNo": 21,
+      "name": "DHAMMIKA",
+      "area": "KADUWELA",
+      "date": "2026-02-03",
+      "amount": 13747
+    },
+    {
+      "salesmanNo": 21,
+      "name": "DHAMMIKA",
+      "area": "KADUWELA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 21,
+      "name": "DHAMMIKA",
+      "area": "KADUWELA",
+      "date": "2026-02-05",
+      "amount": 209071
+    },
+    {
+      "salesmanNo": 21,
+      "name": "DHAMMIKA",
+      "area": "KADUWELA",
+      "date": "2026-02-06",
+      "amount": 160635
+    },
+    {
+      "salesmanNo": 22,
+      "name": "LAKRUWAN",
+      "area": "GALLE",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 22,
+      "name": "LAKRUWAN",
+      "area": "GALLE",
+      "date": "2026-02-02",
+      "amount": 68724
+    },
+    {
+      "salesmanNo": 22,
+      "name": "LAKRUWAN",
+      "area": "GALLE",
+      "date": "2026-02-03",
+      "amount": 248276
+    },
+    {
+      "salesmanNo": 22,
+      "name": "LAKRUWAN",
+      "area": "GALLE",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 22,
+      "name": "LAKRUWAN",
+      "area": "GALLE",
+      "date": "2026-02-05",
+      "amount": 338457
+    },
+    {
+      "salesmanNo": 22,
+      "name": "LAKRUWAN",
+      "area": "GALLE",
+      "date": "2026-02-06",
+      "amount": 170170
+    },
+    {
+      "salesmanNo": 23,
+      "name": "SURESH",
+      "area": "KADUWELA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 23,
+      "name": "SURESH",
+      "area": "KADUWELA",
+      "date": "2026-02-02",
+      "amount": 7330
+    },
+    {
+      "salesmanNo": 23,
+      "name": "SURESH",
+      "area": "KADUWELA",
+      "date": "2026-02-03",
+      "amount": 112704
+    },
+    {
+      "salesmanNo": 23,
+      "name": "SURESH",
+      "area": "KADUWELA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 23,
+      "name": "SURESH",
+      "area": "KADUWELA",
+      "date": "2026-02-05",
+      "amount": 4100
+    },
+    {
+      "salesmanNo": 23,
+      "name": "SURESH",
+      "area": "KADUWELA",
+      "date": "2026-02-06",
+      "amount": 287877
+    },
+    {
+      "salesmanNo": 24,
+      "name": "CHAMINDA - KU",
+      "area": "KURUNEGALA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 24,
+      "name": "CHAMINDA - KU",
+      "area": "KURUNEGALA",
+      "date": "2026-02-02",
+      "amount": 176452
+    },
+    {
+      "salesmanNo": 24,
+      "name": "CHAMINDA - KU",
+      "area": "KURUNEGALA",
+      "date": "2026-02-03",
+      "amount": 228242
+    },
+    {
+      "salesmanNo": 24,
+      "name": "CHAMINDA - KU",
+      "area": "KURUNEGALA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 24,
+      "name": "CHAMINDA - KU",
+      "area": "KURUNEGALA",
+      "date": "2026-02-05",
+      "amount": 140068
+    },
+    {
+      "salesmanNo": 24,
+      "name": "CHAMINDA - KU",
+      "area": "KURUNEGALA",
+      "date": "2026-02-06",
+      "amount": 358846
+    },
+    {
+      "salesmanNo": 25,
+      "name": "ROSHAN",
+      "area": "MATHARA",
+      "date": "2026-02-01",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 25,
+      "name": "ROSHAN",
+      "area": "MATHARA",
+      "date": "2026-02-02",
+      "amount": 121461
+    },
+    {
+      "salesmanNo": 25,
+      "name": "ROSHAN",
+      "area": "MATHARA",
+      "date": "2026-02-03",
+      "amount": 159726
+    },
+    {
+      "salesmanNo": 25,
+      "name": "ROSHAN",
+      "area": "MATHARA",
+      "date": "2026-02-04",
+      "amount": 0
+    },
+    {
+      "salesmanNo": 25,
+      "name": "ROSHAN",
+      "area": "MATHARA",
+      "date": "2026-02-05",
+      "amount": 92391
+    },
+    {
+      "salesmanNo": 25,
+      "name": "ROSHAN",
+      "area": "MATHARA",
+      "date": "2026-02-06",
+      "amount": 103028
+    }
+  ],
+  "dispatch": {}
+}

@@ -1,0 +1,23 @@
+2026-11-06 — Current emulator QA evidence: ANDROID_EMULATOR_QA_SI.md
+
+[X] Android 11 emulator APK installation and activity launch.
+[X] Admin/Salesman login, rejected invalid password and confirmed logout.
+[X] Shared database sale persistence, date/person/monthly history and role scopes.
+[X] Automatic planning reconciliation without duplicate plan.
+[X] Native GPS denied/granted permission and simulated coordinate delivery.
+[X] Real map basemap/pins/road rendering using documented host asset transport.
+[X] Live public OSRM road route through Android UI with two test customers.
+[X] Menu viewport backdrop fix and legacy map renderer fallback; frontend reruns.
+
+PHYSICAL / PRODUCTION ACCEPTANCE STILL PENDING:
+[ ] Real Windows startup, screens, print and responsive layout.
+[ ] Physical phone GPS signal/accuracy and real customer location checks.
+[ ] Physical phone touch/drag, Excel picker and document download/save.
+[ ] Real office Wi-Fi / other Wi-Fi / mobile data / airplane mode / reconnect.
+[ ] Production HTTPS certificate and direct Android external map/network access.
+[ ] Physical camera/proof and cross-device delivery/conflict workflows.
+[ ] Physical offline app restart / session recovery / queue retry.
+[ ] Operator backup schedule, restore on spare installation and real business acceptance.
+[ ] Private production APK signing when preparing production distribution.
+
+Emulator results do not mark these physical/production checks as passed.

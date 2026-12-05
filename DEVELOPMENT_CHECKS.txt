@@ -1,0 +1,44 @@
+2026-11-06 Android emulator and latest frontend results: ANDROID_EMULATOR_QA_SI.md
+Local map compatibility renderer license/provenance: static/vendor/.
+
+RoutePlan 2.1 development checks — 2026-11-06
+
+PASS: Python source syntax; inline and external JavaScript syntax.
+PASS: Isolated SQLite schema initialization/migration and integrity.
+PASS: HTTP smoke: static content, authentication required, traversal blocked.
+PASS: Customer assignment, manual GPS confirmation, atomic map customer creation,
+      remarking, stale-edit rejection and JSON assignment backup checks.
+PASS: Synthetic OSRM road distance/time/order/geometry contract and failure cases.
+PASS: Admin/Salesman/Driver scopes, unauthorized access rejection, disable-session
+      behavior, delivery quantity rules, idempotent retry and revision conflicts.
+PASS: Full SQLite backup integrity, isolated restore rehearsal and exclusive lock.
+PASS: jsdom full-app script boot, admin management UI, map control construction,
+      online delivery status update, persistent device queue, conflict review and
+      keep-server resolution. This is DOM simulation, not browser rendering.
+PASS: Android Java/resources/dex/APK build and APK v2/v3 signature verification.
+PASS: ZIP content/CRC verification (recorded at packaging).
+
+NOT EXECUTED: physical devices, real GPS, WebGL/tiles, touch/drag rendering,
+mobile data and real network switching, domain/TLS issuance, live OSRM dataset,
+production-like business acceptance. See FINAL_ACCEPTANCE_CHECKLIST_SI.txt.
+No production/customer database was used for development checks.
+
+Optional reruns:
+python VERIFY_RELEASE.py
+python VERIFY_HTTP_ISOLATED.py
+python VERIFY_CUSTOMER_ROUTING.py
+python VERIFY_OPERATIONS.py
+node VERIFY_MODERN_MAP.cjs
+npm install --prefix tests --ignore-scripts --no-audit --no-fund
+python VERIFY_FRONTEND.py
+
+The source can be built with Android Studio/Gradle when repositories are accessible,
+or with Android_App_Source/build_apk.py and installed JDK/Android SDK tools.
+This package's APK was built with SDK tools plus Eclipse ECJ and then signed.
+APK is a DEVELOPMENT build, not a Play Store/release-signed production build.
+The included development keystore is intentionally a development identity;
+production signing requires your own private release key.
+
+2.1 QA update: timeout/reconnect recovery, shared Android origin policy and
+Connection diagnostics. See QA_REPORT_SI.md and QA_TEST_RESULTS.json.
+Windows actual-device reports: RUN_WINDOWS_CODE_CHECKS.bat and RUN_WINDOWS_NETWORK_CHECK.bat.
