@@ -1,0 +1,5 @@
+නව දත්ත සාරාංශය: Recorded sales, GPS location completeness, completed plans, missing locations.
+Area filter, value/name sorting, clickable sales bars, responsive KPI cards and accessible GPS ring.
+Uses saved database values only; empty states do not show estimated amounts.
+Last sync time and current connection status are displayed separately.
+Automated DOM tests verify totals, area filtering, GPS validity and empty states. Physical device visual acceptance remains pending.

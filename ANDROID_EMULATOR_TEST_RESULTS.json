@@ -1,0 +1,84 @@
+{
+  "checkedDate": "2026-11-06",
+  "status": "EMULATOR_QA_PASS_PHYSICAL_ACCEPTANCE_PENDING",
+  "androidRuntimeTested": true,
+  "androidPhysicalDeviceTested": false,
+  "renderedWebGLBrowserTested": true,
+  "realWifiCellularSwitchingTested": false,
+  "androidDirectInternetTLSTested": false,
+  "environment": {
+    "android": "11",
+    "api": "30",
+    "webview": "83.0.4103.120",
+    "emulator": "37.3.7; x86_64 software CPU emulation",
+    "server": "isolated local Python/SQLite test server",
+    "transport": "Public HTTPS map assets relayed through host test transport with actual response bytes; no mocked map tiles or fabricated geometry",
+    "routingProviderForTest": "https://router.project-osrm.org",
+    "productionConfigurationChanged": false
+  },
+  "apkSha256": "257e1cd49954023dfb797b717edc52c75931bad0300ff79105016496d2c634a8",
+  "apkRebuilt": false,
+  "checks": {
+    "APK installation and activity launch": "PASS",
+    "Incorrect password rejection and Admin login": "PASS",
+    "Logout and Salesman login": "PASS",
+    "Android sales form to shared SQLite database": "PASS",
+    "Sales history date/person filters and monthly history": "PASS",
+    "Salesman-only customer/history scope and hidden admin panel": "PASS",
+    "Automatic plan reconciliation without duplicate plan": "PASS",
+    "Native GPS permission denied then granted; simulated GPS fix received": "PASS",
+    "Real basemap tiles, customer/depot pins and road line rendered": "PASS",
+    "Live OSRM two-stop road route through Android UI": "PASS",
+    "Full-screen mobile menu backdrop on WebView 83": "PASS",
+    "Frontend regression checks after fixes": "PASS"
+  },
+  "fixes": [
+    "Explicit viewport-sized mobile menu backdrop for WebViews without CSS inset support",
+    "Locally bundled MapLibre GL 4.7.1 fallback when modern v6 ESM renderer cannot load; modern path retained"
+  ],
+  "databaseProof": {
+    "integrity": "ok",
+    "testSaleCount": 1,
+    "testSaleAmount": 900000.0,
+    "automaticPlansForArea": 1
+  },
+  "mapProof": {
+    "loaded": true,
+    "styleLoaded": true,
+    "moving": false,
+    "tilesLoaded": true,
+    "hasRoadLayer": true,
+    "roadRendered": 2
+  },
+  "gpsProof": {
+    "latitude": "6.9271",
+    "longitude": "79.86119833333333",
+    "message": "Phone GPS ±5 m. Review and save the customer."
+  },
+  "roadRoute": {
+    "selectedCustomers": 2,
+    "uiResult": "4.6 km · 0.11 hours estimated drivingNo live traffic, unloading or waiting time. Road-time heuristic; optimality is not guaranteed. Navigation apps may use different roads.Android QA Shop 1 · 1.6 km / 3 min from previous stopAndroid QA Shop 2 · 2.9 km / 4 min from previous stopNavigate segment 1",
+    "geometryPoints": 208,
+    "orderedStops": [
+      "Android QA Shop 1",
+      "Android QA Shop 2"
+    ],
+    "mapStatus": "Calculated road route shown. Blue pins = selected stops; green = GPS confirmed; orange = needs review.",
+    "styleLoaded": false
+  },
+  "frontend": {
+    "result": "PASS",
+    "errors": [],
+    "commands": [
+      "node --check static/modern-map.js",
+      "node VERIFY_MODERN_MAP.cjs",
+      "python VERIFY_FRONTEND.py"
+    ]
+  },
+  "limits": [
+    "One Android 11 emulator / WebView 83 was exercised, not all Android versions",
+    "Physical phone GPS signal/accuracy and real Wi-Fi/mobile-data switching remain untested",
+    "Public production HTTPS, physical Windows and uploads/downloads/print/camera acceptance were not certified by this run",
+    "APK retains development signing; production release signing was not performed"
+  ]
+}

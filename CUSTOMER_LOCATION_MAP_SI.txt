@@ -1,0 +1,55 @@
+RoutePlan — Customer Location Marking + Custom Icons
+දිනය: 2026-11-06
+
+MapLibre GL JS 6.16.0 (official releases checked 2026-11-06).
+Vector basemap: OpenFreeMap Liberty. Internet/WebGL අවශ්‍යයි.
+Built-in map POIs ඔබේ customers ලෙස import හෝ auto-select නොකරයි.
+RoutePlan customers වෙනම custom SVG marker layer එකක පෙන්වයි.
+
+භාවිතය:
+1. ZIP එක අලුත් folder එකකට extract කරන්න.
+2. START_SALESMAN_ROAD_TEST.bat run කර http://localhost:8082 විවෘත කරන්න.
+3. Shop Directory → Salesman Customer & Road Routing → Open map.
+4. + Mark new customer ඔබන්න.
+5. Customer නම, salesman, area සහ ලිපිනය ඇතුළත් කරන්න.
+6. Map එකේ සැබෑ shop පිවිසුම click කරන්න.
+7. අවශ්‍ය නම් pink draft pin එක drag කර නිවැරදි කරන්න.
+8. නිවැරදි බව checkbox එකෙන් confirm කර Save customer location ඔබන්න.
+   Customer record, coordinates, salesman link සහ manual confirmation එකම
+   database transaction එකක save වේ. Partial save එකක් සිදු නොවේ.
+9. Save පසු අදාළ salesmanගේ customers map එකේ පෙන්වයි.
+10. පරණ customer සඳහා dropdown එකෙන් තෝරා Re-mark selected customer ඔබන්න.
+    නැතිනම් customer pin popup එකේ Mark location again ඔබන්න.
+    පරණ coordinates පෙන්වන ප්‍රදේශයට zoom වුවත් අලුතින් click කර
+    ස්ථානයක් තෝරා confirm කරන තුරු save කළ නොහැකියි.
+11. Cancel කිරීමෙන් database වෙනස් නොවේ.
+12. වෙනත් device එකකින් customer වෙනස් වී ඇත්නම් stale edit අවහිර කරයි;
+    Refresh customers ඔබා නැවත සලකුණු කරන්න.
+
+Icons (app-specific SVG, ordinary basemap POI icons වලින් වෙනස්):
+- Teal shop-front: confirmed customer.
+- Blue delivery truck: selected delivery stop; route order badge.
+- Amber shop-front: GPS review අවශ්‍ය customer.
+- Purple warehouse: depot.
+- Pink shop marker: unsaved location draft; drag කළ හැකියි.
+Legend එක map එක අසලම තිබේ.
+
+මෙම සංස්කරණය පරණ customers මකන්නේ හෝ අනුමාන ස්ථාන දමන්නේ නැහැ.
+නව customer ස්ථාන ඔබ map එකේ සලකුණු කළ යුතුයි.
+Manual confirmation එක GPS sensor accuracy certification එකක් නොවේ.
+
+Road distance/time/road line සඳහා ROUTEPLAN_OSRM_URL තවම අවශ්‍යයි.
+Map භාවිතයට OSRM URL අවශ්‍ය නැහැ. Tiles සහ engine සඳහා online access අවශ්‍යයි.
+Satellite imagery/live traffic/offline map download මේ සංස්කරණයට ඇතුළත් නැහැ.
+
+Validation:
+- Syntax / isolated DB / HTTP auth smoke: PASS.
+- Atomic new customer save, missing confirmation rejection,
+  salesman validation, remarking, stale concurrent-edit rejection: PASS.
+- Road routing contracts and map filter/stale line behavior: PASS.
+- Online MapLibre 6.16 rendering, drag/touch සහ physical Android/Windows:
+  තවම සජීවීව තහවුරු කර නැහැ. මෙහි browser startup අවහිරයි.
+
+References: https://github.com/maplibre/maplibre-gl-js/releases
+https://maplibre.org/maplibre-gl-js/docs/
+https://openfreemap.org/quick_start/

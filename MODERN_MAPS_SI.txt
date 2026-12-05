@@ -1,0 +1,42 @@
+නව Interactive Maps — 2026-11-06
+
+මෙම ZIP එක නව folder එකකට extract කරන්න. Live installation overwrite නොකරන්න.
+START_SALESMAN_ROAD_TEST.bat → http://localhost:8082 → Shop Directory.
+Salesman Customer & Road Routing කොටසේ Open map ඔබන්න.
+
+Map engine: MapLibre GL JS 6.16.0 / OpenFreeMap Liberty vector basemap.
+Map සඳහා API key අවශ්‍ය නැහැ. Internet සහ browser WebGL අවශ්‍යයි.
+Open map ඔබන විට unpkg.com වෙතින් map engine/CSS සහ
+ tiles.openfreemap.org වෙතින් map style/tiles ලබාගනී.
+Basemap සේවයට map viewport/network තොරතුරු යවයි; customer names/IDs නොයවයි.
+Routing coordinates ඔබ configure කළ OSRM සේවයට යවයි.
+
+පහසුකම්:
+- Salesman/customer filter අනුව customer pins.
+- Blue: selected; Green: GPS confirmed; Orange: needs GPS review; Purple: depot.
+- Pin click → customer නම සහ Select stop/Remove stop.
+- Set depot on map tick කර map එකේ click කරන්න.
+- Zoom, rotation, scale, fullscreen, Fit customers/route.
+- Road calculation පසු provider දෙන GeoJSON මාර්ග රේඛාව පෙන්වයි.
+- Selection/depot වෙනස් කළ විට පැරණි මාර්ගය ඉවත් කරයි.
+- Map load නොවුණත් customer list/API භාවිත කළ හැකියි.
+
+වැදගත්: Basemap එක routing service එකක් නොවේ.
+සැබෑ මාර්ග දුර/කාලය/මාර්ග රේඛාවට ROUTEPLAN_OSRM_URL තවම configure කළ යුතුයි.
+Map API key අවශ්‍ය නැති වුවත් OSRM server එක මේ ZIP එකෙන් install නොවේ.
+Live traffic, satellite imagery, offline map downloads මෙහි එකතු කර නැහැ.
+පෙර Google Maps navigation links දිගටම තිබේ.
+Manual GPS confirmation භාවිතයට SALESMAN_ROAD_UPDATE_SI.txt බලන්න.
+
+පරීක්ෂණ:
+Python/JS syntax, HTTP smoke, isolated assignment/GPS/backup APIs,
+mocked OSRM geometry contract, offline map filter/stale-route behavior: PASS.
+සැබෑ online tiles/WebGL rendering සහ physical Windows/Android QA: තහවුරු කර නැහැ.
+මේ පරිසරයේ browser startup අවහිර වීම නිසා rendered screenshot ලබාගෙන නැහැ.
+
+References:
+https://maplibre.org/maplibre-gl-js/docs/
+https://openfreemap.org/quick_start/
+https://project-osrm.org/docs/v5.24.0/api/
+
+Customer marking/custom icon update: CUSTOMER_LOCATION_MAP_SI.txt බලන්න.
