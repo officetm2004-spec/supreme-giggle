@@ -8,7 +8,6 @@ COPY backup_database.py /app/backup_database.py
 COPY amith_sales_reference.json /app/amith_sales_reference.json
 COPY static /app/static
 RUN mkdir -p /app/data /app/backups && useradd --system --uid 10001 --home /nonexistent routeplan && chown -R routeplan:routeplan /app
-USER routeplan
+USER 10001
 EXPOSE 8080
-VOLUME ["/app/data"]
 CMD ["python", "/app/cloud_start.py"]
