@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "routeplan-development-checks",
+  "version": "1.0.0",
+  "dependencies": {
+    "jsdom": "26.1.0",
+    "fake-indexeddb": "6.2.2"
+  },
+  "scripts": {
+    "test": "python ../VERIFY_FRONTEND.py"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

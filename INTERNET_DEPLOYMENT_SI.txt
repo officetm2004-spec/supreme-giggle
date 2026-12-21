@@ -1,0 +1,57 @@
+ANDROID — වෙනත් Wi-Fi සහ MOBILE DATA භාවිතය
+
+අවශ්‍ය දේ:
+- ඔබට පාලනය කළ හැකි publicly reachable server/cloud host එකක්.
+- එම server IP වෙත යොමු කළ ඔබගේ domain එකක්.
+- Docker + Compose; TLS certificate ලබාගැනීමට ports 80/443 reachable වීම.
+- මෙම package එක hosting/domain එකක් මිලදී ගන්නේ හෝ live deploy කරන්නේ නැහැ.
+
+PUBLIC HTTPS සැකසීම (server terminal තුළ):
+1. Package එක server එකට copy කර RoutePlan_Shared folder එකට යන්න.
+2. DEPLOY_ENV.example ගොනුව .env නමින් copy කරන්න.
+3. ROUTEPLAN_PUBLIC_DOMAIN=ඔබගේ-සැබෑ-domain ලෙස වෙනස් කරන්න.
+4. Routing සඳහා පහත Sri Lanka preparation කරන්න, නැතිනම් ඔබගේ OSRM URL යොදන්න.
+5. docker compose -f docker-compose.public.yml --profile routing up -d --build
+   External OSRM භාවිත කරනවා නම් --profile routing ඉවත් කරන්න.
+6. පළමු admin account එක terminal එකෙන් සාදන්න:
+   docker compose -f docker-compose.public.yml exec -it routeplan python create_admin_local.py
+7. Browser සහ Android app එකේ https://ඔබගේ-domain විවෘත කරන්න.
+8. Admin → Users & Permissions තුළ user accounts/driver accounts සාදන්න.
+
+Public config එකේ backend 8080 සහ OSRM 5000 Internet එකට expose නොකරයි;
+Caddy හරහා HTTPS පමණක් application වෙත යවයි. Secure session cookies යොදයි.
+First admin web setup public config එකේ අවහිර කර terminal bootstrap භාවිත කරයි.
+Public domain සඳහා valid certificate Caddy ලබාගනී; certificate errors APK එක bypass නොකරයි.
+වෙනත් Wi-Fi/mobile data මාරුවෙමින් එකම HTTPS origin එක සහ එකම account එක භාවිත කරන්න.
+Office PC එක CGNAT/private LAN එකක පමණක් තිබේ නම් public address/domain hosting
+හෝ ඔබ පාලනය කරන secure network arrangement එකක් වෙනම අවශ්‍යයි.
+
+SRI LANKA ROUTING PREPARATION
+- Docker running අවස්ථාවේ: python routing/prepare_sri_lanka.py
+- Geofabrik වෙතින් Sri Lanka OSM PBF බාගත කර official OSRM container එකෙන්
+  extract, partition සහ customize කරයි. මෙය වෙනම download/processing පියවරකි.
+- .env: ROUTEPLAN_OSRM_URL=http://routing:5000
+- Preparation හා runtime සඳහා එකම OSRM image භාවිත කරන්න.
+  routing/data/prepared.json හි image digest සටහන් වේ; .env හි
+  ROUTEPLAN_OSRM_IMAGE=ghcr.io/project-osrm/osrm-backend@sha256:... ලෙස
+  ඒ digest එක pin කළ හැකියි. වෙනස් image එකකට යන විට data නැවත prepare කරන්න.
+- Dataset/map availability සහ routing accuracy අවසාන පරීක්ෂාවේ තහවුරු කරන්න.
+- Basemap online OpenFreeMap; routing server ඔබගේ OSRM; live traffic නැහැ.
+
+LAN HTTPS (OFFICE Wi-Fi පමණක්)
+1. .env හි ROUTEPLAN_TLS_HOST=office-PC හි සැබෑ ස්ථාවර LAN IPv4 දමන්න.
+2. docker compose -f docker-compose.lan-https.yml --profile routing up -d --build
+3. Office CA certificate export:
+   docker compose -f docker-compose.lan-https.yml cp caddy:/data/caddy/pki/authorities/local/root.crt routeplan-office-ca.crt
+4. එම CA certificate එක Windows trusted root සහ Android CA certificate ලෙස install කරන්න.
+   APK එක system/user trust stores භාවිත කරයි; SSL validation අක්‍රිය නොකරයි.
+5. https://office-LAN-IP භාවිත කරන්න. මෙය mobile data එකෙන් reachable නොවේ.
+
+Backup volumes සහ restore:
+- Compose data volume එක routeplan_data; backup volume එක routeplan_backups.
+- පද්ධතිය නැතිවීම් සඳහා එම backups අවශ්‍ය වෙනත් storage එකකටද පිටපත් කරන්න.
+- Full backup download එක Admin UI එකෙන් කළ හැකියි.
+- Container restore: compose stop routeplan → backup copy into volume/container
+  → restore_full_backup.py ... --data-dir /app/data --restore
+  → compose start routeplan. Database lock එක running server අතර restore අවහිර කරයි.
+- LAN/public compose files එකම folder එකෙන් එකවර ධාවනය නොකරන්න; එක mode එකක් තෝරන්න.

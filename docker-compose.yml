@@ -1,0 +1,16 @@
+services:
+  routeplan:
+    build: .
+    container_name: routeplan
+    ports:
+      - "8080:8080"
+    environment:
+      ROUTEPLAN_OSRM_URL: "${ROUTEPLAN_OSRM_URL:-}"
+      PORT: "8080"
+      ROUTEPLAN_HOST: "0.0.0.0"
+      ROUTEPLAN_DATA_DIR: "/app/data"
+    volumes:
+      - routeplan_data:/app/data
+    restart: unless-stopped
+volumes:
+  routeplan_data:

@@ -1,0 +1,40 @@
+# Public/cloud deployment: configure .env, domain DNS, then bootstrap admin locally.
+services:
+  routeplan:
+    build: .
+    expose: ["8080"]
+    environment:
+      ROUTEPLAN_HOST: "0.0.0.0"
+      ROUTEPLAN_PORT: "8080"
+      ROUTEPLAN_DATA_DIR: "/app/data"
+      ROUTEPLAN_SECURE_COOKIES: "1"
+      ROUTEPLAN_BACKUP_DIR: "/app/backups"
+      ROUTEPLAN_DISABLE_WEB_SETUP: "1"
+      ROUTEPLAN_OSRM_URL: "${ROUTEPLAN_OSRM_URL:-http://routing:5000}"
+      ROUTEPLAN_BACKUP_HOURS: "${ROUTEPLAN_BACKUP_HOURS:-6}"
+      ROUTEPLAN_BACKUP_KEEP: "${ROUTEPLAN_BACKUP_KEEP:-30}"
+    volumes: ["routeplan_data:/app/data", "routeplan_backups:/app/backups"]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      ROUTEPLAN_PUBLIC_DOMAIN: "${ROUTEPLAN_PUBLIC_DOMAIN:?Set ROUTEPLAN_PUBLIC_DOMAIN in .env}"
+    volumes:
+      - ./deploy/Caddyfile.public:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [routeplan]
+    restart: unless-stopped
+  routing:
+    image: "${ROUTEPLAN_OSRM_IMAGE:-ghcr.io/project-osrm/osrm-backend:latest}"
+    profiles: ["routing"]
+    expose: ["5000"]
+    command: ["osrm-routed", "--algorithm", "mld", "--max-table-size", "100", "/data/sri-lanka-latest.osrm"]
+    volumes: ["./routing/data:/data:ro"]
+    restart: unless-stopped
+volumes:
+  routeplan_data:
+  routeplan_backups:
+  caddy_data:
+  caddy_config:

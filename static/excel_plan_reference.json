@@ -1,0 +1,349 @@
+{
+  "entries": [
+    {
+      "no": 1,
+      "salesman": "BUDDIKA",
+      "route": "AWISSAWELLA",
+      "salesmanTotal": 1259796.0,
+      "routeTotal": 1259796.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 2,
+      "salesman": "MAHESH",
+      "route": "MATHARA",
+      "salesmanTotal": 2244577.0,
+      "routeTotal": 2721183.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 3,
+      "salesman": "KAVINDA",
+      "route": "HORANA",
+      "salesmanTotal": 908515.0,
+      "routeTotal": 3849778.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 4,
+      "salesman": "HARI",
+      "route": "BADULLA",
+      "salesmanTotal": 1508682.0,
+      "routeTotal": 3227775.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 5,
+      "salesman": "ARUNA",
+      "route": "KURUNEGALA",
+      "salesmanTotal": 1304474.0,
+      "routeTotal": 2208082.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 6,
+      "salesman": "SAMITH",
+      "route": "KULIYAPITIYA",
+      "salesmanTotal": 1017606.0,
+      "routeTotal": 2601942.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 7,
+      "salesman": "NILUSHA",
+      "route": "BADULLA",
+      "salesmanTotal": 703889.0,
+      "routeTotal": 3227775.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 8,
+      "salesman": "SANDEEPA",
+      "route": "ANURADHAPURA",
+      "salesmanTotal": 780717.0,
+      "routeTotal": 1244128.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 9,
+      "salesman": "NUWAN",
+      "route": "ANURADHAPURA",
+      "salesmanTotal": 463411.0,
+      "routeTotal": 1244128.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 10,
+      "salesman": "SHEHAN",
+      "route": "GALLE",
+      "salesmanTotal": 653771.0,
+      "routeTotal": 1479398.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 11,
+      "salesman": "HASITHA",
+      "route": "RATHNAPURA",
+      "salesmanTotal": 1123732.0,
+      "routeTotal": 1380644.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 12,
+      "salesman": "SARATH",
+      "route": "KADUWELA",
+      "salesmanTotal": 697968.0,
+      "routeTotal": 1618199.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 13,
+      "salesman": "KASUN",
+      "route": "KULIYAPITIYA",
+      "salesmanTotal": 1014152.0,
+      "routeTotal": 2601942.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 14,
+      "salesman": "LAL",
+      "route": "BADULLA",
+      "salesmanTotal": 1015204.0,
+      "routeTotal": 3227775.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 15,
+      "salesman": "CHAMINDA - DI2",
+      "route": "HORANA",
+      "salesmanTotal": 1055671.0,
+      "routeTotal": 3849778.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 16,
+      "salesman": "SUMUDU",
+      "route": "RATHNAPURA",
+      "salesmanTotal": 256912.0,
+      "routeTotal": 1380644.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 17,
+      "salesman": "ERAN",
+      "route": "HORANA",
+      "salesmanTotal": 1885592.0,
+      "routeTotal": 3849778.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 18,
+      "salesman": "WENURA",
+      "route": "KALUTHARA",
+      "salesmanTotal": 569701.0,
+      "routeTotal": 569701.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 19,
+      "salesman": "JANAKANTHA",
+      "route": "KANDY",
+      "salesmanTotal": 946214.0,
+      "routeTotal": 946214.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 20,
+      "salesman": "THILAN",
+      "route": "KULIYAPITIYA",
+      "salesmanTotal": 570184.0,
+      "routeTotal": 2601942.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 21,
+      "salesman": "DHAMMIKA",
+      "route": "KADUWELA",
+      "salesmanTotal": 508220.0,
+      "routeTotal": 1618199.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 22,
+      "salesman": "LAKRUWAN",
+      "route": "GALLE",
+      "salesmanTotal": 825627.0,
+      "routeTotal": 1479398.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 23,
+      "salesman": "SURESH",
+      "route": "KADUWELA",
+      "salesmanTotal": 412011.0,
+      "routeTotal": 1618199.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 24,
+      "salesman": "CHAMINDA - KU",
+      "route": "KURUNEGALA",
+      "salesmanTotal": 903608.0,
+      "routeTotal": 2208082.0,
+      "priority": "🟢 High",
+      "matched": true
+    },
+    {
+      "no": 25,
+      "salesman": "ROSHAN",
+      "route": "MATHARA",
+      "salesmanTotal": 476606.0,
+      "routeTotal": 2721183.0,
+      "priority": "🟢 High",
+      "matched": true
+    }
+  ],
+  "priorities": [
+    {
+      "no": 6,
+      "salesman": "SAMITH",
+      "route": "KULIYAPITIYA",
+      "salesmanTotal": 1017606.0,
+      "routeTotal": 2601942.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 3,
+      "salesman": "KAVINDA",
+      "route": "HORANA",
+      "salesmanTotal": 908515.0,
+      "routeTotal": 3849778.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 4,
+      "salesman": "HARI",
+      "route": "BADULLA",
+      "salesmanTotal": 1508682.0,
+      "routeTotal": 3227775.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 2,
+      "salesman": "MAHESH",
+      "route": "MATHARA",
+      "salesmanTotal": 2244577.0,
+      "routeTotal": 2721183.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 5,
+      "salesman": "ARUNA",
+      "route": "KURUNEGALA",
+      "salesmanTotal": 1304474.0,
+      "routeTotal": 2208082.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 8,
+      "salesman": "SANDEEPA",
+      "route": "ANURADHAPURA",
+      "salesmanTotal": 780717.0,
+      "routeTotal": 1244128.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 10,
+      "salesman": "SHEHAN",
+      "route": "GALLE",
+      "salesmanTotal": 653771.0,
+      "routeTotal": 1479398.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 11,
+      "salesman": "HASITHA",
+      "route": "RATHNAPURA",
+      "salesmanTotal": 1123732.0,
+      "routeTotal": 1380644.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 1,
+      "salesman": "BUDDIKA",
+      "route": "AWISSAWELLA",
+      "salesmanTotal": 1259796.0,
+      "routeTotal": 1259796.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 18,
+      "salesman": "WENURA",
+      "route": "KALUTHARA",
+      "salesmanTotal": 569701.0,
+      "routeTotal": 569701.0,
+      "status": "MEDIUM",
+      "rank": "2"
+    },
+    {
+      "no": 19,
+      "salesman": "JANAKANTHA",
+      "route": "KANDY",
+      "salesmanTotal": 946214.0,
+      "routeTotal": 946214.0,
+      "status": "HIGH",
+      "rank": "1"
+    },
+    {
+      "no": 21,
+      "salesman": "DHAMMIKA",
+      "route": "KADUWELA",
+      "salesmanTotal": 508220.0,
+      "routeTotal": 1618199.0,
+      "status": "HIGH",
+      "rank": "1"
+    }
+  ],
+  "masterCount": 25,
+  "matchedCount": 25,
+  "warnings": [],
+  "sheets": [
+    "DATA BASE",
+    "ROUTE ",
+    "ROUTE",
+    "DASHBOARD",
+    "DISPATCH "
+  ]
+}

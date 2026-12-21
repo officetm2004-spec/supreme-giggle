@@ -1,0 +1,5 @@
+Web: https://routeplan-web-production.up.railway.app
+Private Sri Lanka OSRM: RUNNING, mmap/single thread, pinned v26.11.0 image.
+Prepared country graph archive is retained on web service persistent storage; routing downloads it on restart over private networking with a service token and verifies SHA-256. Artifact uploads disabled after transfer. No service tokens or owner credentials are included in this ZIP.
+Hosted road tests: Colombo / Kandy / Jaffna-Galle PASS.
+See OPERATIONS_RELEASE_GUIDE_SI.md for owner activation and device/customer acceptance tasks.

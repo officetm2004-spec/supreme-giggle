@@ -1,0 +1,36 @@
+services:
+  routeplan:
+    build: .
+    expose: ["8080"]
+    environment:
+      ROUTEPLAN_HOST: "0.0.0.0"
+      ROUTEPLAN_PORT: "8080"
+      ROUTEPLAN_DATA_DIR: "/app/data"
+      ROUTEPLAN_SECURE_COOKIES: "1"
+      ROUTEPLAN_BACKUP_DIR: "/app/backups"
+      ROUTEPLAN_OSRM_URL: "${ROUTEPLAN_OSRM_URL:-http://routing:5000}"
+    volumes: ["routeplan_data:/app/data", "routeplan_backups:/app/backups"]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: ["443:443", "443:443/udp"]
+    environment:
+      ROUTEPLAN_TLS_HOST: "${ROUTEPLAN_TLS_HOST:?Set ROUTEPLAN_TLS_HOST in .env}"
+    volumes:
+      - ./deploy/Caddyfile.lan:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [routeplan]
+    restart: unless-stopped
+  routing:
+    image: "${ROUTEPLAN_OSRM_IMAGE:-ghcr.io/project-osrm/osrm-backend:latest}"
+    profiles: ["routing"]
+    expose: ["5000"]
+    command: ["osrm-routed", "--algorithm", "mld", "--max-table-size", "100", "/data/sri-lanka-latest.osrm"]
+    volumes: ["./routing/data:/data:ro"]
+    restart: unless-stopped
+volumes:
+  routeplan_data:
+  routeplan_backups:
+  caddy_data:
+  caddy_config:

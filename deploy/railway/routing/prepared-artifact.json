@@ -1,0 +1,29 @@
+{
+  "bytes": 158086457,
+  "sha256": "af1c27a68a1a84e48f3bcf7f4f89138d154412125a12779e17f92d10d8ade206",
+  "source": "Geofabrik Sri Lanka latest OpenStreetMap",
+  "inputPbfSha256": "59c18095ea554d6d3f2f94dc0f805c526f721fd20cc2f3acfa5b6a3034f0c993",
+  "engine": "project-osrm/osrm-backend latest pulled 2026-11-06",
+  "runtimeFiles": [
+    "sri-lanka.osrm.datasource_names",
+    "sri-lanka.osrm.ebg_nodes",
+    "sri-lanka.osrm.edges",
+    "sri-lanka.osrm.fileIndex",
+    "sri-lanka.osrm.geometry",
+    "sri-lanka.osrm.icd",
+    "sri-lanka.osrm.maneuver_overrides",
+    "sri-lanka.osrm.names",
+    "sri-lanka.osrm.nbg_nodes",
+    "sri-lanka.osrm.properties",
+    "sri-lanka.osrm.ramIndex",
+    "sri-lanka.osrm.timestamp",
+    "sri-lanka.osrm.tld",
+    "sri-lanka.osrm.tls",
+    "sri-lanka.osrm.turn_duration_penalties",
+    "sri-lanka.osrm.turn_weight_penalties",
+    "sri-lanka.osrm.cells",
+    "sri-lanka.osrm.cell_metrics",
+    "sri-lanka.osrm.mldgr",
+    "sri-lanka.osrm.partition"
+  ]
+}

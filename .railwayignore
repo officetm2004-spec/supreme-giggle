@@ -1,0 +1,9 @@
+Android_App_Source/
+Android_APK/
+tests/
+__pycache__/
+data*/
+*.zip
+*.db
+*.sqlite3
+*.log

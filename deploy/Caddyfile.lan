@@ -1,0 +1,6 @@
+https://{$ROUTEPLAN_TLS_HOST} {
+    tls internal
+    encode zstd gzip
+    header X-Content-Type-Options nosniff
+    reverse_proxy routeplan:8080
+}

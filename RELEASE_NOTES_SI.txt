@@ -1,0 +1,114 @@
+HISTORICAL NOTES — superseded by 00_START_HERE_SI.txt and DEVELOPMENT_CHECKS.txt.
+
+ROUTEPLAN — RELEASE NOTES
+Version 1.0 | 2026-10-27
+
+අවසන් පැකේජයේ විශේෂාංග:
+- AMITH E (1).xlsx ගොනුවෙන් ලබාගත් Salesman වාර්තා 25 සහ ප්‍රදේශ 12.
+- Sales සහ Delivery සඳහා දිනය/වේලාව/ප්‍රදේශය/වගකිවයුතු පුද්ගලයා/තත්ත්වය/සටහන් ඇතුළත් කළ හැකි Daily Planner.
+- SQLite server database එකක්; එකම host address එක භාවිත කරන සියලු devices වල එකම saved data.
+- Dispatch dates shared database එකේ සුරැකීම.
+- Dashboard, ප්‍රදේශ directory, date/type/area filters සහ Google Maps search.
+- Admin account setup, sign-in, password change, login attempt throttling.
+- JSON plans/dispatch backup and restore; plans CSV export.
+- Online SQLite database backup script සහ integrity check.
+- Python/Windows launch helper, private-network firewall helper, Docker Compose support සහ password recovery helper.
+- Mobile responsive UI.
+
+Release smoke test:
+- Python server syntax compile: PASS
+- Browser JavaScript syntax check: PASS
+- First-run setup and authenticated sessions: PASS
+- 25 salesmen / 12 areas imported: PASS
+- Separate browser sessions saw the same newly saved/updated plan: PASS
+- Dispatch date appeared in the other session: PASS
+- JSON backup/restore: PASS
+- Invalid area rejected by server validation: PASS
+- SQLite backup integrity_check: ok
+
+Scope / deployment limits:
+- This package is intended for trusted private office LAN/Wi-Fi deployment.
+- It does not itself configure a public Internet host or HTTPS. Do not forward port 8080 directly from the router to the Internet.
+- Planning is by area only. Google Maps opens an area search; optimized multi-stop route sequencing, live traffic ETA, and GPS tracking are not included.
+- The host PC/server must stay powered on and running for other devices to connect.
+
+
+නව යාවත්කාලීනය — Daily Sales සහ Route Reset
+------------------------------------------------------------
+- සේල්ස්මන්, දිනය සහ විකුණුම් මුදල එක් සරල Form එකකින් ඇතුළත් කළ හැක.
+- සේල්ස්මන්ගේ Workbook ප්‍රදේශයට අනුව අදාළ Route Plan එක ස්වයංක්‍රීයව සාදයි.
+- Route එකේ Dispatch දිනය Save කළ විට එම Route එකේ current amount එක රු. 0.00 වේ.
+- Reset කිරීමෙන් පසු ඇතුළත් කරන sales පමණක් අලුත් cycle එකට එකතු වේ.
+- පැරණි sales history මැකෙන්නේ නැත; filter කර බලාගත හැක.
+- JSON backup/restore තුළ daily sales history සහ route reset state ද ඇතුළත් වේ.
+- පැරණි SQLite Database එකට reset_at field එක ස්වයංක්‍රීයව එකතු කරයි; පැරණි plans/users මකා නොදමයි.
+
+
+නව යාවත්කාලීන කිරීම — මාසික Sales History
+- Monthly Sales නමින් වෙනම View එකක් එක් කර ඇත.
+- මාසය සහ ප්‍රදේශය තෝරා සේල්ස්මන් අනුව මුළු විකුණුම් Chart එකකින් හා වගුවකින් බලන්න පුළුවන්.
+- මාසික වාර්තාව CSV ලෙස Export කළ හැක.
+- පැරණි sales entries 1000කට සීමා නොකර සම්පූර්ණ history එක භාවිත කරයි.
+- Dispatch කිරීමෙන් current route amount reset වුවත් sales history මැකෙන්නේ නැත.
+
+
+Shop Directory & Map: එක් වරක් Shop නම/ප්‍රදේශය/ස්ථානය save කිරීම, edit/delete, map link සහ area එකේ shop stops සඳහා Google Maps directions. Shops shared SQLite database එකේ ගබඩා වන අතර backup/restore සහ CSV export සඳහා සහාය ඇත.
+
+
+නව UI Design යාවත්කාලීන කිරීම — White + Blue Creative Theme (2026-10-28)
+----------------------------------------------------------------------------
+- සියලු Screens සඳහා එකම White + Blue වර්ණ තේමාවක්.
+- Navigation, Dashboard cards, Forms, Tables, Status badges සහ Buttons නවීකරණය.
+- Login screen, Shop Directory, Map preview සහ Print layout එකම design language එකකට ගැළපීම.
+- Desktop, tablet සහ mobile responsive layout පවත්වාගෙන යාම.
+- පැරණි application JavaScript, DOM IDs, server logic සහ workbook data වෙනස් නොකර CSS/visual layer එක පමණක් ප්‍රධාන වශයෙන් යාවත්කාලීන කිරීම.
+- Existing SVG map/banner assets සහ shared database workflow රඳවා ඇත.
+- JavaScript සහ Python syntax checks සාර්ථකයි.
+- සටහන: නව UI එකේ browser-based visual/end-to-end test එකක් මෙම environment එකේ සම්පූර්ණයෙන් ධාවනය කළ නොහැකි විය.
+
+නව Visual Polish යාවත්කාලීන කිරීම — Icons සහ Route Illustration (2026-10-28)
+----------------------------------------------------------------------------
+- Navigation මෙනුවේ Unicode glyphs වෙනුවට එකම stroke style එකක SVG icons යොදා ඇත: Overview, Planner, Sales, Monthly Sales, Routes, Shops, Dispatch සහ Data/Backup.
+- Dashboard හි ප්‍රධාන KPI cards සඳහා Salesmen, Areas, Planned Visits සහ Completed icons එක් කර ඇත.
+- Header banner එක White + Blue palette එකට ගැළපෙන custom route map, delivery van සහ location-pin illustration එකකින් යාවත්කාලීන කර ඇත.
+- Shop Locations Map caption එකට SVG location icon එකක් එක් කර ඇත.
+- Icon sizes, hover/focus states සහ mobile layout එක එකිනෙකට ගැළපෙන ලෙස සකස් කර ඇත.
+- දත්ත IDs, data-view navigation hooks, server/API logic සහ database schema වෙනස් කර නැත.
+
+
+නව යාවත්කාලීන කිරීම — Creative White + Blue Visual Polish (2026-10-28)
+----------------------------------------------------------------------------
+- සියලු Views සඳහා එකම White + Blue design system එක තවදුරටත් polish කරන ලදී.
+- Navigation සහ ප්‍රධාන Print / Sync / New Plan ක්‍රියා සඳහා consistent SVG icons.
+- Delivery van, route line සහ map pin සහිත packaged banner illustration එක වඩාත් පැහැදිලිව පෙන්වයි.
+- Shop photos load නොවුණහොත් භාවිතයට local shop illustration fallback එකක් එක් කළා.
+- Shop cards, photo thumbnails, map pins, forms, tables, status pills, focus states සහ mobile layout වැඩිදියුණු කළා.
+- App views, forms, IDs, API behavior, database structure සහ workbook data රඳවා ඇත.
+- Python syntax, browser JavaScript syntax සහ isolated server/API smoke checks සමත්.
+- Full browser end-to-end සහ සැබෑ mobile visual tests තවමත් සම්පූර්ණයෙන් තහවුරු කර නැත; විස්තර QA_REPORT_SI.txt තුළ ඇත.
+
+QA යාවත්කාලීන කිරීම — 2026-10-28
+--------------------------------
+- Isolated temporary database එකක් භාවිත කර HTTP/API සහ static asset checks 16ක් සාර්ථකව සිදු කළා.
+- Python syntax checks, JavaScript data-file syntax check සහ ZIP integrity check සාර්ථකයි.
+- Admin setup/login, shared data, plan save, daily sales/auto-plan, JSON backup, dispatch reset සහ bundled assets පරීක්ෂා කළා.
+- Chromium environment එක localhost browser navigation අවහිර කළ නිසා full browser UI automation සම්පූර්ණ කළ නොහැකි විය.
+- සැබෑ Android/iPhone එකක visual testing තවමත් සම්පූර්ණ කර නැත. එබැවින් QA report එකේ මෙය පැහැදිලිව සටහන් කර ඇත.
+- මෙම පරීක්ෂණ සඳහා temporary test database එකක් පමණක් භාවිත කළ අතර පරිශීලක දත්ත වෙනස් කළේ නැත.
+
+
+නව යාවත්කාලීන කිරීම — Local Photos Added (2026-10-28)
+-------------------------------------------------------
+- RoutePlan header එකට scenic delivery photo banner එකක් එක් කළා.
+- Shop Directory cards සහ thumbnails සඳහා route, delivery, map සහ mobile navigation photos local files ලෙස bundle කළා.
+- Internet/CDN නොමැති අවස්ථාවලත් මෙම photos පෙන්වීමට local image paths භාවිතා කරයි.
+- සැබෑ Android/iPhone visual test සහ full browser end-to-end test තවමත් වෙනම තහවුරු කළ යුතුයි.
+
+
+PHOTO DESIGN UPDATE (2026-10-28): Added a prominent dashboard photo showcase with a large scenic delivery banner and three clear image tiles (route map, mobile navigation, city delivery). Login screen now uses the bundled local scenic image. All images are served from static/photos and do not require external image hosting. Please verify in a real browser and phone before production use.
+
+
+2026-10-28 FINAL PHOTO DESIGN QA UPDATE
+- Strengthened view-specific background photo visibility and photo-banner layering.
+- Added clearer responsive behavior for small screens.
+- QA report now separates file-level PASS checks from live browser/physical mobile checks that remain pending.

@@ -1,0 +1,10 @@
+RoutePlan Creative Photo Design Update — 2026-10-28
+
+- Added a distinct, locally hosted photo banner to Planner, Sales, Monthly Reports, Areas, Shop Directory, Dispatch, and Backup/Data views.
+- Added subtle, per-view full-background photography using local assets, with translucent panels for readability.
+- Kept the existing Overview showcase and login photo treatment.
+- Used local photos only: route-hero.jpg, shop-road.jpg, route-map.jpg, mobile-navigation.jpg, city-delivery.jpg.
+- Responsive desktop/mobile CSS and print-safe behavior included.
+- Photos are served from the app's own /photos/ directory; no external image host is required.
+
+Note: static files and route responses can be tested here, but final browser screenshots and physical Android/iPhone checks still require testing on the user's running device.

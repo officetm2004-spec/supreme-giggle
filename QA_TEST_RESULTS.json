@@ -1,0 +1,436 @@
+{
+  "checkedDate": "2026-11-06",
+  "status": "EMULATOR_QA_PASS_PHYSICAL_ACCEPTANCE_PENDING",
+  "androidRuntimeTested": true,
+  "androidPhysicalDeviceTested": false,
+  "renderedWebGLBrowserTested": true,
+  "realWifiCellularSwitchingTested": false,
+  "androidDirectInternetTLSTested": false,
+  "environment": {
+    "android": "11",
+    "api": "30",
+    "webview": "83.0.4103.120",
+    "emulator": "37.3.7; x86_64 software CPU emulation",
+    "server": "isolated local Python/SQLite test server",
+    "transport": "Public HTTPS map assets relayed through host test transport with actual response bytes; no mocked map tiles or fabricated geometry",
+    "routingProviderForTest": "https://router.project-osrm.org",
+    "productionConfigurationChanged": false
+  },
+  "apkSha256": "257e1cd49954023dfb797b717edc52c75931bad0300ff79105016496d2c634a8",
+  "apkRebuilt": false,
+  "checks": {
+    "APK installation and activity launch": "PASS",
+    "Incorrect password rejection and Admin login": "PASS",
+    "Logout and Salesman login": "PASS",
+    "Android sales form to shared SQLite database": "PASS",
+    "Sales history date/person filters and monthly history": "PASS",
+    "Salesman-only customer/history scope and hidden admin panel": "PASS",
+    "Automatic plan reconciliation without duplicate plan": "PASS",
+    "Native GPS permission denied then granted; simulated GPS fix received": "PASS",
+    "Real basemap tiles, customer/depot pins and road line rendered": "PASS",
+    "Live OSRM two-stop road route through Android UI": "PASS",
+    "Full-screen mobile menu backdrop on WebView 83": "PASS",
+    "Frontend regression checks after fixes": "PASS"
+  },
+  "fixes": [
+    "Explicit viewport-sized mobile menu backdrop for WebViews without CSS inset support",
+    "Locally bundled MapLibre GL 4.7.1 fallback when modern v6 ESM renderer cannot load; modern path retained"
+  ],
+  "databaseProof": {
+    "integrity": "ok",
+    "testSaleCount": 1,
+    "testSaleAmount": 900000.0,
+    "automaticPlansForArea": 1
+  },
+  "mapProof": {
+    "loaded": true,
+    "styleLoaded": true,
+    "moving": false,
+    "tilesLoaded": true,
+    "hasRoadLayer": true,
+    "roadRendered": 2
+  },
+  "gpsProof": {
+    "latitude": "6.9271",
+    "longitude": "79.86119833333333",
+    "message": "Phone GPS ±5 m. Review and save the customer."
+  },
+  "roadRoute": {
+    "selectedCustomers": 2,
+    "uiResult": "4.6 km · 0.11 hours estimated drivingNo live traffic, unloading or waiting time. Road-time heuristic; optimality is not guaranteed. Navigation apps may use different roads.Android QA Shop 1 · 1.6 km / 3 min from previous stopAndroid QA Shop 2 · 2.9 km / 4 min from previous stopNavigate segment 1",
+    "geometryPoints": 208,
+    "orderedStops": [
+      "Android QA Shop 1",
+      "Android QA Shop 2"
+    ],
+    "mapStatus": "Calculated road route shown. Blue pins = selected stops; green = GPS confirmed; orange = needs review.",
+    "styleLoaded": false
+  },
+  "frontend": {
+    "result": "PASS",
+    "errors": [],
+    "commands": [
+      "node --check static/modern-map.js",
+      "node VERIFY_MODERN_MAP.cjs",
+      "python VERIFY_FRONTEND.py"
+    ]
+  },
+  "limits": [
+    "One Android 11 emulator / WebView 83 was exercised, not all Android versions",
+    "Physical phone GPS signal/accuracy and real Wi-Fi/mobile-data switching remain untested",
+    "Public production HTTPS, physical Windows and uploads/downloads/print/camera acceptance were not certified by this run",
+    "APK retains development signing; production release signing was not performed"
+  ],
+  "previousReport": {
+    "checkedAt": "2026-11-05T20:17:31.306183+00:00",
+    "executionPlatform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "testScope": "Linux development/API/TLS/DOM/JVM/static-APK checks only",
+    "windowsDeviceTested": false,
+    "androidRuntimeTested": false,
+    "realWifiCellularSwitchingTested": false,
+    "renderedWebGLBrowserTested": false,
+    "publicHostingTested": false,
+    "apkSha256": "257e1cd49954023dfb797b717edc52c75931bad0300ff79105016496d2c634a8",
+    "results": [
+      {
+        "command": [
+          "python",
+          "VERIFY_RELEASE.py"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "JavaScript syntax: PASS\nPython syntax, isolated SQLite schema and integrity: PASS\nReal Android, LAN and customer GPS tests: REQUIRE ACTUAL DEVICES AND DATA\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "VERIFY_HTTP_ISOLATED.py"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "[RoutePlan] \"GET /api/status HTTP/1.1\" 200 -\n[RoutePlan] \"GET / HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/data HTTP/1.1\" 401 -\n[RoutePlan] \"GET /api/excel-plan HTTP/1.1\" 401 -\n[RoutePlan] \"POST /api/excel-import HTTP/1.1\" 401 -\n[RoutePlan] \"GET /../../server.py HTTP/1.1\" 403 -\nHTTP smoke tests: PASS (status, static, auth protection, isolated DB)\nPhysical Android/LAN/GPS and road-network routing: NOT CERTIFIED\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "VERIFY_CUSTOMER_ROUTING.py"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "[RoutePlan] \"GET /api/data HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/shops HTTP/1.1\" 201 -\n[RoutePlan] \"POST /api/customer-link HTTP/1.1\" 400 -\n[RoutePlan] \"POST /api/customer-link HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/road-route HTTP/1.1\" 503 -\n[RoutePlan] \"POST /api/road-route HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/road-route HTTP/1.1\" 400 -\n[RoutePlan] \"GET /api/backup HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/restore HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/customer-links HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/shops HTTP/1.1\" 400 -\n[RoutePlan] \"POST /api/map-customer HTTP/1.1\" 400 -\n[RoutePlan] \"POST /api/map-customer HTTP/1.1\" 400 -\n[RoutePlan] \"POST /api/map-customer HTTP/1.1\" 201 -\n[RoutePlan] \"GET /api/customer-links HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/map-customer HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/map-customer HTTP/1.1\" 400 -\n[RoutePlan] \"GET /api/data HTTP/1.1\" 200 -\nPASS: assignment, manual GPS confirmation, missing provider, road units/order, unreachable roads, invalid GPS, backup/restore\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "VERIFY_OPERATIONS.py"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "[RoutePlan] \"POST /api/setup HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/data HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/users HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/users HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/users HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/login HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/login HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/login HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/map-customer HTTP/1.1\" 201 -\n[RoutePlan] \"POST /api/deliveries HTTP/1.1\" 201 -\n[RoutePlan] \"POST /api/deliveries HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/deliveries HTTP/1.1\" 403 -\n[RoutePlan] \"GET /api/deliveries HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/deliveries HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/data HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/data HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/users HTTP/1.1\" 403 -\n[RoutePlan] \"GET /api/backup HTTP/1.1\" 403 -\n[RoutePlan] \"POST /api/excel-import HTTP/1.1\" 403 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 409 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 403 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 400 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/users HTTP/1.1\" 400 -\n[RoutePlan] \"POST /api/restore HTTP/1.1\" 409 -\n[RoutePlan] \"POST /api/users HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/deliveries HTTP/1.1\" 401 -\nPASS: roles/scopes, atomic delivery writes, idempotency, conflict detection, quantity rules, account disable, full backup/rehearsal and restore lock\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "VERIFY_NETWORK_TLS.py"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "[RoutePlan] \"GET /api/status HTTP/1.1\" 200 -\n[RoutePlan] \"GET /api/data HTTP/1.1\" 401 -\n[RoutePlan] \"POST /api/setup HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/password HTTP/1.1\" 403 -\n[RoutePlan] \"GET /api/data HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/users HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/map-customer HTTP/1.1\" 201 -\n[RoutePlan] \"POST /api/deliveries HTTP/1.1\" 201 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 401 -\n[RoutePlan] \"POST /api/login HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 200 -\n[RoutePlan] \"POST /api/delivery-update HTTP/1.1\" 409 -\n{\n  \"status\": \"PASS\",\n  \"environment\": \"loopback TLS on posix\",\n  \"checks\": [\n    \"untrusted TLS certificate rejected\",\n    \"TLS hostname mismatch rejected\",\n    \"secure session cookie not sent on HTTP\",\n    \"cross-origin write rejected\",\n    \"lost response retry does not duplicate update\",\n    \"same-account reauthentication resumes retained update\",\n    \"stale revision returns conflict\"\n  ],\n  \"physicalWindowsAndroidCellular\": false\n}\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "VERIFY_MODERN_MAP.cjs"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "PASS: salesman map filtering, route geometry, stale route clearing, no fabricated road line\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "VERIFY_ANDROID_RULES.py"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "PASS: Android shared origin/address rules (pure Java JVM; not Android runtime)\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "VERIFY_FRONTEND.py"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "{\"result\":\"PASS\",\"checks\":[\"full app script boot\",\"admin users panel\",\"custom customer map controls\",\"online delivery update\",\"persistent offline queue\",\"409 conflict review\",\"server record resolution\",\"lost response retry without duplicate write\",\"blackholed request timeout\",\"retained note sync after recovery\"],\"errors\":[]}\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "--check",
+          "static/sw.js"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "--check",
+          "static/operations-app.js"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "--check",
+          "static/customer-routing.js"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "--check",
+          "static/customer-location.js"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "--check",
+          "static/delivery-client.js"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "--check",
+          "static/offline-start.js"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "--check",
+          "static/workbook_data.js"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "node",
+          "--check",
+          "static/modern-map.js"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "java",
+          "-jar",
+          "/tmp/routeplan_android_tools/sdk/build-tools/35.0.0/lib/apksigner.jar",
+          "verify",
+          "--verbose",
+          "Android_APK/RoutePlan-2.1-qa.apk"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "VERIFY_EXTERNAL_SERVICES.py"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "{\n  \"status\": \"PASS\",\n  \"checks\": [\n    \"MapLibre module reachable\",\n    \"MapLibre CSS reachable\",\n    \"OpenFreeMap Liberty style reachable\",\n    \"Live OSRM demo road distance/time/geometry adapter\"\n  ],\n  \"distanceKm\": 2.9326999999999996,\n  \"minutes\": 3.9633333333333334,\n  \"scope\": \"Public service connectivity from this Linux environment only. Not own deployment, customer accuracy, Windows, phone or carrier testing.\"\n}\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "diagnostic report self-check on Linux"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "Windows runtime: NOT_WINDOWS — Linux-6.18.57-x86_64-with-glibc2.41\nDNS: PASS — ['127.0.0.1']\nRoutePlan status: PASS — {'http': 200, 'appVersion': '2.1-qa', 'elapsedMs': 2}\n/: PASS — {'http': 200, 'expected': 200, 'elapsedMs': 5}\n/api/data: PASS — {'http': 401, 'expected': 401, 'elapsedMs': 1}\nHTTPS: NOT_VERIFIED — System certificate checks remain enabled. HTTP local test mode does not verify HTTPS.\nReport saved: /tmp/tmp5ble0pt2/report.json\nOverall recorded check status: INCOMPLETE_OR_FAILED\nApp workflows, GPS, real Wi-Fi/mobile-data switching and offline restart must be checked separately.\n",
+        "stderr": "",
+        "scope": "Verified that the device-check reporter correctly refuses to label a Linux/HTTP run as Windows/HTTPS passed."
+      },
+      {
+        "command": [
+          "APK development signer continuity check"
+        ],
+        "exitCode": 0,
+        "status": "PASS",
+        "stdout": "2.0 and 2.1 have the same development signer. This is a static signature comparison, not an install/upgrade test.",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "VERIFY_CLOUD_BOOTSTRAP.py"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "stdout": "Private first-admin activation: wrong, missing and Unicode tokens rejected; correct token creates account once. Operations and DOM regression checks passed.",
+        "stderr": ""
+      }
+    ],
+    "allExecutedChecksPassed": true,
+    "externalServicesSmokePassed": true,
+    "sameDevelopmentSigningIdentityAs20": true,
+    "railwaySetupState": "INFRASTRUCTURE_CREATED_SOURCE_UPLOAD_AWAITING_CLI_AUTH",
+    "amithAutomaticPlanning": {
+      "result": "PASS",
+      "source": "AMITH E (1).xlsx",
+      "checks": [
+        "rank and colour boundary values",
+        "strict dispatch date cutoff",
+        "one-time 150-record baseline",
+        "12 initial routes",
+        "idempotency",
+        "changed amounts",
+        "human edits preserved",
+        "dispatch cycle retirement",
+        "12 responsive route cards and accessible meters (DOM)"
+      ],
+      "physicalVisualAcceptance": false
+    },
+    "visualAnalytics": {
+      "result": "PASS_DOM",
+      "charts": [
+        "daily sales area/line with 7/14/30-day selector",
+        "plan status donut",
+        "five original route amount bands as columns",
+        "top-six salesman lollipop",
+        "existing GPS completeness ring"
+      ],
+      "scope": "Synthetic DOM behavior checks and real saved data transformations; no physical device visual acceptance",
+      "dataPolicy": "No invented sales; trend window ends on latest saved sale; all-date comparison labeled separately"
+    },
+    "navigationRefinement": {
+      "result": "PASS_DOM",
+      "checks": [
+        "mobile menu toggle expanded state",
+        "Close button",
+        "Escape closes menu",
+        "existing chart/account/offline delivery regression checks"
+      ],
+      "physicalDeviceVisualAcceptance": false
+    },
+    "hostedRouting": {
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "colombo",
+          "result": "PASS",
+          "distanceKm": 2.9326999999999996,
+          "minutes": 4.283333333333333,
+          "geometryPoints": 117
+        },
+        {
+          "case": "kandy",
+          "result": "PASS",
+          "distanceKm": 114.3995,
+          "minutes": 131.42666666666668,
+          "geometryPoints": 3513
+        },
+        {
+          "case": "country",
+          "result": "PASS",
+          "distanceKm": 497.40459999999996,
+          "minutes": 511.27166666666665,
+          "geometryPoints": 6334
+        }
+      ],
+      "routeGeometry": true,
+      "physicalCustomerRouteAcceptance": false
+    },
+    "dispatchOperations": {
+      "result": "PASS",
+      "checks": [
+        "vehicle/load metadata",
+        "receiver/time/photo persisted",
+        "invalid photo rejected",
+        "role-scoped saved trips",
+        "capacity/work constraints synthetic tests",
+        "real local OSRM matrix trip",
+        "report/date DOM",
+        "offline restart with saved customer/route fixture",
+        "backup restored into a separate application process and driver login/proof/routes recovered"
+      ]
+    },
+    "productionBackupRestore": {
+      "result": "PASS",
+      "tablesCompared": 16,
+      "schemaMatched": true,
+      "allRowsMatched": true,
+      "customers": 0,
+      "users": 0,
+      "deliveries": 0,
+      "scope": "Actual hosted snapshot, isolated restored data directory"
+    },
+    "browserVisual": {
+      "desktopScreens": [
+        "overview",
+        "planner",
+        "sales",
+        "monthly",
+        "routes",
+        "shops",
+        "dispatch",
+        "data",
+        "deliveries"
+      ],
+      "data": "Synthetic read-only fixtures",
+      "phoneWidth": 390,
+      "checked": [
+        "menu open/close appearance",
+        "initial delivery layout",
+        "root width within viewport"
+      ],
+      "fullPhysicalWindowsAndroidAcceptance": false,
+      "finalResponsiveReload": "Browser connection stalled during final mobile reload; responsive viewport reset subsequently confirmed",
+      "viewportResetConfirmed": true
+    },
+    "physicalDeviceAcceptance": false
+  }
+}

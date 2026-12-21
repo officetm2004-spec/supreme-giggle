@@ -1,0 +1,12 @@
+RoutePlan — Photo-Enhanced Premium Edition
+===========================================
+
+- Added five bundled local JPEG image assets: a scenic delivery banner and four route/shop/map/mobile visual crops.
+- Header banner and Shop Directory photo thumbnails now use local assets, so they do not depend on an external photo CDN or internet connection.
+- Existing database, route planning, API, form IDs and data logic are preserved.
+- Mobile and desktop CSS layouts are retained.
+- ZIP integrity, local asset presence, HTML references, Python syntax and JavaScript syntax should be checked after extraction.
+- This package does not claim completed real-device Android/iPhone testing or full browser end-to-end testing.
+
+
+PHOTO DESIGN UPDATE (2026-10-28): Added a prominent dashboard photo showcase with a large scenic delivery banner and three clear image tiles (route map, mobile navigation, city delivery). Login screen now uses the bundled local scenic image. All images are served from static/photos and do not require external image hosting. Please verify in a real browser and phone before production use.

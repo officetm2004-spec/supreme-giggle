@@ -1,0 +1,9 @@
+# Copy to .env, then replace host/domain with your actual values.
+ROUTEPLAN_TLS_HOST=192.168.1.6
+ROUTEPLAN_PUBLIC_DOMAIN=routeplan.your-company.example
+# Use this for the bundled local routing container (after preprocessing Sri Lanka data).
+ROUTEPLAN_OSRM_URL=http://routing:5000
+ROUTEPLAN_BACKUP_HOURS=6
+ROUTEPLAN_BACKUP_KEEP=30
+
+ROUTEPLAN_OSRM_IMAGE=ghcr.io/project-osrm/osrm-backend:latest
